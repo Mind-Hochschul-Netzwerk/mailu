@@ -94,6 +94,9 @@ services:
     image: ${DOCKER_ORG:-ghcr.io/mailu}/${DOCKER_PREFIX:-}admin:${MAILU_VERSION:-2024.06}
     restart: always
     env_file: mailu.env
+    environment:
+      # Anmeldeversuche loggt Mailu erst ab INFO (für fail2ban)
+      - LOG_LEVEL=INFO
     logging:
       driver: journald
       options:
